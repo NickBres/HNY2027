@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03040a">
+<meta name="description" content="A New Year card for you. Touch the star.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preload" href="/great-vibes.woff2" as="font" type="font/woff2" crossorigin>
+<title>A New Year card for you</title>
+<style>
+  @font-face { font-family:'Great Vibes'; src:url('/great-vibes.woff2') format('woff2') }
+  html, body { height:100%; margin:0; overflow:hidden; background:#03040a }
+  body { touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent }
+  canvas { position:fixed; inset:0; width:100%; height:100% }
+  h1 {
+    position:fixed; left:0; right:0; margin:0; pointer-events:none; text-align:center;
+    font-family:'Great Vibes',cursive; font-weight:400; color:#ffe3a3;
+    text-shadow:0 0 .12em #ffb84a99, 0 0 .5em #ff9a2e80, 0 .04em .12em #000c
+  }
+  /* The card draws the greeting itself. The heading is for screen readers and browsers without WebGL2. */
+  h1 { top:35vh; font-size:min(17vw,20vh); line-height:1.1; opacity:0; visibility:hidden }
+  h1 span { display:block }
+  .greet h1 { visibility:visible }
+  .plain h1 { opacity:1 }
+</style>
+<canvas role="img" aria-label="A Christmas tree made of light strands with a golden star"></canvas>
+<h1><span>Happy New Year</span> <span>2027!</span></h1>
+<script type="module" src="/src/main.ts"></script>
+</html>
