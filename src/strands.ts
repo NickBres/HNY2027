@@ -3,6 +3,7 @@ import type { Field } from './field'
 import type { Game } from './game'
 
 export const NODES = 26
+const RING_NODE = 20
 const DENSITY = 44
 const MIN_COUNT = 90
 const MAX_COUNT = 420
@@ -153,6 +154,12 @@ export class Strands {
         }
       }
     }
+  }
+
+  // Speed and place of the lower part of one strand.
+  motion(i: number) {
+    const n = i*NODES+RING_NODE, v = this.velocity
+    return {speed:Math.hypot(v[n*3],v[n*3+1],v[n*3+2]),x:this.data[n*4]}
   }
 
   // Front layer position on the live sheet, so decorations hang clear of every strand.

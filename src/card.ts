@@ -30,7 +30,8 @@ type Slate = { framebuffer: WebGLFramebuffer; buffers: WebGLRenderbuffer[] }
 
 export class Card extends Gpu {
   readonly game = new Game()
-  private strands = new Strands()
+  readonly strands = new Strands()
+  isWriting = false
   private ornaments = new Ornaments()
   private sparks = new Sparks()
   private field = new Field()
@@ -201,11 +202,16 @@ export class Card extends Gpu {
     gl.blendFunc(gl.ONE,gl.ONE)
   }
 
+  // Place on the screen from left (-1) to right (1).
+  side = (x: number) => Math.max(-1,Math.min(1,x/(this.sceneView.aspect*this.sceneView.half)))
+
   private writeDust(dt: number) {
+    this.isWriting = false
     const {half,aspect,cy} = this.sceneView
     for (const line of this.lines) {
       const t = (this.game.greeting-line.start)/line.time*1.2
       if (t<=0 || t>=1 || !this.game.greeting) continue
+      this.isWriting = true
       const {y,width} = this.place(line)
       this.sparks.write({x:(t*2-1)*width*aspect*half,y:y*half+cy,z:0,vx:0,vy:0},dt)
     }

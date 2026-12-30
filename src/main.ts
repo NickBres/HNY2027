@@ -1,5 +1,6 @@
 import { Card } from './card'
 import { FONT } from './letters'
+import { Sound } from './sound'
 import type { Touch } from './field'
 
 const MAX_SCALE = 2
@@ -30,7 +31,7 @@ canvas.addEventListener('webglcontextlost',event => event.preventDefault())
 canvas.addEventListener('webglcontextrestored',() => location.reload())
 
 function start() {
-  const card = new Card(canvas)
+  const card = new Card(canvas), sound = new Sound()
   document.fonts.load(FONT,'Happy New Year 2027').finally(() => card.engrave())
   let size = '', quality = 1, average = 0, last = 0
   const tick = (now: number) => {
@@ -50,6 +51,7 @@ function start() {
       }
       const dt = Math.min(MAX_STEP,Math.max(MIN_STEP,frame))
       card.render(now/1000,dt,touch)
+      sound.update(dt,card)
       touch.lastX = touch.x
       touch.lastY = touch.y
       touch.age += dt
